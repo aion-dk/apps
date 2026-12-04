@@ -10,6 +10,7 @@ The site is built with [Jekyll](https://jekyllrb.com/) using the [Minimal](https
 ## Repository structure
 
 ```
+├── .circleci/           # Pipeline that publishes Trustee Application releases (not part of the site)
 ├── _config.yml          # Jekyll site configuration (title, theme, etc.)
 ├── _data/
 │   └── trustee_app.yml  # Trustee Application versions and download links, newest first
@@ -35,8 +36,15 @@ The page lists the versions in [`_data/trustee_app.yml`](_data/trustee_app.yml),
 first entry is the latest release, the rest are under "Older versions".
 
 Releasing `vX.Y.Z` in [aion-dk/rustee-app](https://github.com/aion-dk/rustee-app) publishes it here
-automatically. Its CircleCI release workflow creates the GitHub Release `trustee-app-vX.Y.Z` with the
-installers, and adds the version at the top of `_data/trustee_app.yml` on `er`.
+automatically: once its release workflow has attached the signed installers to the rustee-app release,
+it starts this repository's CircleCI pipeline, which runs
+[`.circleci/publish_trustee_app.sh`](.circleci/publish_trustee_app.sh):
+
+1. downloads the installers from the rustee-app release, checks them against its `SHA256SUMS`, and
+   checks that the Windows installer is signed with Lumi's code signing certificate;
+2. creates the draft GitHub Release `trustee-app-vX.Y.Z` with them;
+3. adds the version at the top of `_data/trustee_app.yml` on `er`;
+4. publishes the release, with its tag on that commit.
 
 To publish a version by hand, or add a download CI doesn't build (macOS, for now):
 
@@ -64,6 +72,20 @@ To publish a version by hand, or add a download CI doesn't build (macOS, for now
    git commit -m "Add Trustee Application vX.Y.Z"
    git push
    ```
+
+#### How the pipeline is set up
+
+- **Trigger:** the CircleCI project has a GitHub App pipeline using `.circleci/config.yml`, with a
+  single trigger: a custom webhook on the `er` branch. It has no GitHub trigger, so pushes don't start
+  it. rustee-app's release workflow calls the webhook with `{"trustee_app_version": "X.Y.Z"}`; the
+  webhook URL, which includes its secret, is `APPS_PUBLISH_WEBHOOK_URL` in the `trustee-app-release`
+  context.
+- **GitHub access:** a GitHub App installed on rustee-app and this repository, with read and write
+  access to contents. Its App ID and private key (base64-encoded) are `GITHUB_APP_ID` and
+  `GITHUB_APP_PRIVATE_KEY` in the `trustee-app-release` context. The pipeline narrows them to a token
+  that can only read rustee-app and one that can only write this repository.
+- **Context restrictions:** restrict `trustee-app-release` to the rustee-app and apps projects, not to
+  security groups: webhook-triggered pipelines can't use security-group-restricted contexts.
 
 ### Keys Application
 

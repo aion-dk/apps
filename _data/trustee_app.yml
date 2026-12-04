@@ -2,7 +2,8 @@
 # entry is the latest release; the rest are listed under "Older versions".
 # Leave out a platform that has no download for a version.
 #
-# rustee-app's CircleCI release workflow adds each vX.Y.Z release at the top.
+# This repository's CircleCI pipeline adds each vX.Y.Z release of rustee-app at
+# the top; see README.md.
 - version: "4.1.0"
   windows: https://github.com/aion-dk/apps/releases/download/trustee-app-v4.1.0/Trustee.Application_4.1.0_x64-setup.exe
   macos: https://github.com/aion-dk/apps/releases/download/trustee-app-v4.1.0/Trustee.Application_4.1.0_universal.dmg

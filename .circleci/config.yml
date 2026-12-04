@@ -1,0 +1,47 @@
+version: 2.1
+
+# Publishes a Trustee Application release on the download page. Only the
+# custom webhook that aion-dk/rustee-app's release workflow calls starts this
+# pipeline: it has no GitHub trigger, so pushes to er (including the commit it
+# makes itself) don't. See README.md.
+
+orbs:
+  github-cli: circleci/github-cli@3.0.1
+
+jobs:
+  publish_trustee_app:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      # The release GitHub App's ID and private key (GITHUB_APP_ID and
+      # GITHUB_APP_PRIVATE_KEY in the trustee-app-release context) give two
+      # short-lived tokens: gh's own, which can only write this repository's
+      # contents, and one that can only read rustee-app's.
+      - github-cli/setup:
+          auth_method: app
+          installation_owner: aion-dk
+          installation_repo: apps
+          repositories: '["apps"]'
+          permissions: '{"contents": "write"}'
+      - github-cli/mint-app-token:
+          installation_owner: aion-dk
+          installation_repo: apps
+          repositories: '["rustee-app"]'
+          permissions: '{"contents": "read"}'
+          export_as: RUSTEE_APP_TOKEN
+      - run:
+          name: Install osslsigncode
+          command: sudo apt-get update && sudo apt-get install -y osslsigncode
+      - run:
+          name: Publish the Trustee Application release
+          environment:
+            WEBHOOK_BODY: '<< pipeline.trigger_parameters.webhook.body >>'
+          command: .circleci/publish_trustee_app.sh
+
+workflows:
+  publish-trustee-app:
+    jobs:
+      - publish_trustee_app:
+          context:
+            - trustee-app-release
