@@ -1,0 +1,32 @@
+# Trustee Application versions shown on index.md, newest first. The first
+# entry is the latest release; the rest are listed under "Older versions".
+# Leave out a platform that has no download for a version.
+#
+# rustee-app's CircleCI release workflow adds each vX.Y.Z release at the top.
+- version: "4.1.0"
+  windows: https://github.com/aion-dk/apps/releases/download/trustee-app-v4.1.0/Trustee.Application_4.1.0_x64-setup.exe
+  macos: https://github.com/aion-dk/apps/releases/download/trustee-app-v4.1.0/Trustee.Application_4.1.0_universal.dmg
+- version: "4.0.0"
+  windows: https://github.com/aion-dk/apps/releases/download/trustee-app-v4.0.0/Trustee.Application_4.0.0_x64-setup.exe
+  macos: https://github.com/aion-dk/apps/releases/download/trustee-app-v4.0.0/Trustee.Application_4.0.0_universal.dmg
+- version: "3.1.2"
+  windows: trustee-app/Trustee%20Application_3.1.2_x64-setup.exe
+  macos: trustee-app/Trustee%20Application_3.1.2_universal.dmg
+- version: "3.1.1"
+  windows: trustee-app/Trustee%20Application_3.1.1_x64-setup.exe
+  macos: trustee-app/Trustee%20Application_3.1.1_universal.dmg
+- version: "3.0.0"
+  windows: trustee-app/Trustee%20Application_3.0.0_x64-setup.exe
+  macos: trustee-app/Trustee%20Application_3.0.0_universal.dmg
+- version: "2.1.2"
+  windows: trustee-app/Trustee%20Application_2.1.2_x64-setup.exe
+  macos: trustee-app/Trustee%20Application_2.1.2_universal.dmg
+- version: "2.1.1"
+  windows: trustee-app/Trustee%20Application_2.1.1_x64-setup.exe
+  macos: trustee-app/Trustee%20Application_2.1.1_universal.dmg
+- version: "2.1.0"
+  macos: trustee-app/Trustee%20Application_2.1.0_universal.dmg
+- version: "2.0.0-alpha.5"
+  windows: trustee-app/Trustee%20Application_2.0.0-alpha.5_x64-setup.exe
+  macos: trustee-app/Trustee%20Application_2.0.0-alpha.5_universal.dmg
+  linux: trustee-app/Trustee%20Application_2.0.0-alpha.5_amd64.deb

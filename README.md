@@ -11,6 +11,8 @@ The site is built with [Jekyll](https://jekyllrb.com/) using the [Minimal](https
 
 ```
 ├── _config.yml          # Jekyll site configuration (title, theme, etc.)
+├── _data/
+│   └── trustee_app.yml  # Trustee Application versions and download links, newest first
 ├── _layouts/            # Layout overrides (currently empty — using theme defaults)
 ├── _sass/               # Custom SCSS partials
 ├── assets/
@@ -27,37 +29,47 @@ The site is built with [Jekyll](https://jekyllrb.com/) using the [Minimal](https
 
 ## Publishing a new app version
 
-### 1. Create a GitHub Release
+### Trustee Application
 
-New versions of the Trustee Application are distributed via **GitHub Releases**.
+The page lists the versions in [`_data/trustee_app.yml`](_data/trustee_app.yml), newest first: the
+first entry is the latest release, the rest are under "Older versions".
 
-1. Go to the repository's **Releases** page and click **Draft a new release**.
-2. Create a new tag following the convention: `trustee-app-vX.Y.Z` (e.g. `trustee-app-v4.2.0`).
-3. Upload the installer files as release assets, following the naming convention:
+Releasing `vX.Y.Z` in [aion-dk/rustee-app](https://github.com/aion-dk/rustee-app) publishes it here
+automatically. Its CircleCI release workflow creates the GitHub Release `trustee-app-vX.Y.Z` with the
+installers, and adds the version at the top of `_data/trustee_app.yml` on `er`.
 
-| Platform | Pattern                                          |
-|----------|--------------------------------------------------|
-| Windows  | `Trustee.Application_<version>_x64-setup.exe`   |
-| macOS    | `Trustee.Application_<version>_universal.dmg`   |
+To publish a version by hand, or add a download CI doesn't build (macOS, for now):
 
-4. Publish the release.
+1. Create the GitHub Release `trustee-app-vX.Y.Z`, or edit the existing one, and upload the installers
+   with these names:
 
-### 2. Update `index.md`
+   | Platform | Pattern                                         |
+   |----------|-------------------------------------------------|
+   | Windows  | `Trustee.Application_<version>_x64-setup.exe`   |
+   | macOS    | `Trustee.Application_<version>_universal.dmg`   |
 
-1. Update the **"Latest release"** section with the new version number and GitHub Release download links.  
-   Use the release asset URL format:  
-   `https://github.com/aion-dk/apps/releases/download/trustee-app-vX.Y.Z/Trustee.Application_X.Y.Z_<platform>.<ext>`
-2. Move the previous latest release into the **"Older versions"** table.
+2. Add the version at the top of `_data/trustee_app.yml`, or add the platform to its entry. Leave out
+   a platform without a download; the page shows it as not available.
 
-### 3. Commit and push
+   ```yaml
+   - version: "X.Y.Z"
+     windows: https://github.com/aion-dk/apps/releases/download/trustee-app-vX.Y.Z/Trustee.Application_X.Y.Z_x64-setup.exe
+     macos: https://github.com/aion-dk/apps/releases/download/trustee-app-vX.Y.Z/Trustee.Application_X.Y.Z_universal.dmg
+   ```
 
-```bash
-git add index.md
-git commit -m "Add Trustee Application vX.Y.Z"
-git push
-```
+3. Commit and push to `er`:
 
-GitHub Pages will rebuild the site automatically. It typically takes 1–2 minutes for changes to appear.
+   ```bash
+   git add _data/trustee_app.yml
+   git commit -m "Add Trustee Application vX.Y.Z"
+   git push
+   ```
+
+### Keys Application
+
+Update its section in `index.md`, then commit and push to `er`.
+
+GitHub Pages rebuilds the site on every push to `er`. It typically takes 1–2 minutes for changes to appear.
 
 ---
 
